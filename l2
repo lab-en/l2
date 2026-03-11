@@ -1,0 +1,19 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.datasets import fetch_california_housing
+df = fetch_california_housing(as_frame=True).frame
+print("Dataset Sample:")
+print(df.head())
+corr = df.corr()
+print("\nCorrelation Matrix:")
+print(corr)
+plt.figure(figsize=(10,8))
+sns.heatmap(corr, annot=True, fmt=".2f", cmap="coolwarm",
+            cbar=True, square=True, linewidths=0.5)
+plt.title("Correlation Matrix Heatmap")
+plt.show()
+sns.pairplot(df, diag_kind="kde", corner=True,
+             plot_kws={'alpha':0.5}, diag_kws={"fill":True})
+plt.suptitle("Pair Plot of Numerical Features", y=1.02)
+plt.show()
